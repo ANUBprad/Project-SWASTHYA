@@ -1,0 +1,18 @@
+# Core scientific libraries
+numpy
+pandas
+matplotlib
+seaborn
+
+# Deep learning and model training
+tensorflow==2.15.0
+keras==2.15.0
+
+# Model evaluation
+scikit-learn
+
+# Image processing
+opencv-python
+
+# Visualization
+streamlit
