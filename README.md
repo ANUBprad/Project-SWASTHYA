@@ -1,62 +1,168 @@
-Project SWASTHYA 🚀
-SWASTHYA ("health" in Hindi) is an open-source project for early cancer detection using ML and DL. It includes modules for blood, breast, cervical, colorectal, gastric, and lung cancers, leveraging tabular and image data (e.g., histopathology). Models achieve ~80–99% accuracy and are accessible via Jupyter/Kaggle notebooks and Streamlit apps.
-📋 Overview
+# 🩺 Project SWASTHYA
 
-Goal: AI-driven cancer detection for research (not clinical use).
-Approaches:
-Tabular: Random Forest, XGBoost, Logistic Regression with SMOTE.
-Image: CNNs (EfficientNetB0, ResNet50, VGG16) with transfer learning.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-%3E%3D3.7-blue)](https://www.python.org)
 
+## 🚀 Overview
 
-Features: Modular design, Streamlit apps, TPU/GPU support.
+**SWASTHYA** (meaning *health* in Hindi) is an open-source Machine Learning & Deep Learning project for **early detection and prediction of six common cancer types**:
 
-🗃️ Modules
+✔ Blood Cancer  
+✔ Breast Cancer  
+✔ Cervical Cancer  
+✔ Colorectal Cancer  
+✔ Gastric Cancer  
+✔ Lung Cancer
 
-Blood Cancer: CNN (EfficientNetB0) on ~3,200 images; ~95% accuracy. Outputs: blood_cancer_detection_model.h5, app.
-Breast Cancer:
-Tabular: UCI dataset, XGBoost (~95–99% ROC AUC).
-Image: TPU-optimized CNN (~80–90% accuracy). Outputs: tabular_model.joblib, image_model.h5.
+This project bundles ML/DL models, notebooks, and Streamlit apps to enable experimentation, training, and prediction tasks. Models are trained using **tabular and/or image datasets** achieving high performance (typically ~80–99% accuracy depending on the module).
 
+> ⚠️ **Note:** This project is for *research and educational purposes only* and is *not intended for clinical diagnosis*.
 
-Cervical Cancer: Random Forest on 835 samples (~90–95% ROC AUC). Output: cervical_cancer_model.pkl.
-Colorectal Cancer (Image): ResNet50 on histopathology (~high accuracy). Output: colon_cancer_model.h5.
-Colorectal Cancer (Tabular): XGBoost with SMOTE (~94–96% accuracy). Outputs: colorectal_cancer_model.pkl, colorectal_cancer_scaler.pkl.
-Gastric Cancer: EfficientNetB0 on histopathology (~90–94% accuracy). Output: Model, app.
-Lung Cancer:
-Tabular: XGBoost with RFE (~92–98% ROC AUC).
-Image: VGG16-based CNN (~90–97% accuracy). Outputs: lung_tabular_model.joblib, lung_image_model.h5.
+---
 
+## 📌 Features
 
+- Modular design with dedicated modules for each cancer type
+- Support for both **tabular & image-based models**
+- Pre-trained models and example notebooks
+- User-friendly **Streamlit apps** for quick predictions
+- GPU/TPU compatible workflows
 
-⚙️ Technologies
+---
 
-Python: TensorFlow/Keras, Scikit-learn, XGBoost, Streamlit.
-Data: Pandas, NumPy, OpenCV.
-Visualization: Matplotlib, Seaborn.
-Environments: Jupyter/Kaggle (TPU/GPU).
+## 🧠 Cancer Modules & Algorithms
 
-🛠️ Setup
+| Cancer Type       | Data Modality | Model(s) Used |
+|------------------|---------------|----------------|
+| **Blood Cancer** | Image         | CNN (EfficientNetB0) |
+| **Breast Cancer**| Tabular       | XGBoost, RandomForest |
+|                  | Image         | CNN (TPU optimized) |
+| **Cervical Cancer** | Tabular    | Random Forest |
+| **Colorectal Cancer**| Image     | CNN (ResNet50) |
+|                  | Tabular       | XGBoost + SMOTE |
+| **Gastric Cancer** | Image       | CNN (EfficientNetB0) |
+| **Lung Cancer**   | Tabular       | XGBoost + RFE |
+|                   | Image         | CNN (VGG16) |
 
-Clone: git clone https://github.com/ANUBprad/Project-SWASTHYA.git
-Install: pip install -r requirements.txt
-Datasets: Download from Kaggle, place in /data/ per module.
-Train: Run notebooks (e.g., blood_cancer_detection.ipynb).
-Predict: streamlit run app.py in module directories.
+> Models achieve varied accuracy depending on data used and training configurations.
 
-📊 Performance
+---
 
-Accuracy: ~80–99% (varies by module).
-Error Rates: ~1–20%, minimized via augmentation, balancing.
-Metrics: Accuracy, ROC AUC, precision, recall, F1-score.
+## 🛠️ Tech Stack
 
-🤝 Contributing
-Fork, branch, and submit PRs for new modules, optimizations, or fixes.
-📝 License
-MIT License. Datasets subject to Kaggle terms.
-👤 Contact
+✔ Python  
+✔ TensorFlow / Keras  
+✔ Scikit-learn  
+✔ XGBoost  
+✔ Streamlit  
+✔ Pandas, NumPy, OpenCV  
+✔ Matplotlib, Seaborn
 
-Maintainer: ANUBprad
-Issues: GitHub issues or email.
-Updated: October 22, 2025
+---
 
-Thank you for supporting SWASTHYA—advancing health with AI! 💪
+## 🗂️ Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ANUBprad/Project-SWASTHYA.git
+cd Project-SWASTHYA
+```
+
+2. Install Dependencies
+```
+pip install -r requirements.txt
+```
+
+Make sure you have Python 3.7 or newer installed.
+
+3. Organize Your Data
+
+Download the required datasets (e.g., from Kaggle) and place them in a structured folder like:
+```
+/data
+  /blood_cancer
+  /breast_cancer
+  ...
+```
+
+4. Train or Evaluate Models
+
+Each module has a Jupyter notebook that demonstrates training or evaluation:
+```
+jupyter notebook blood_cancer_detection.ipynb
+```
+
+Follow similar steps for other modules.
+
+5. Run Streamlit App 
+
+Inside a module directory:
+
+```
+streamlit run app.py
+```
+
+---
+
+📊 Performance Summary
+
+Model performance varies across modules, typically achieving:
+
+✔ ~80–99% accuracy
+✔ ROC-AUC improvements with proper balancing & preprocessing
+
+Metrics include:
+
+Accuracy
+
+ROC-AUC
+
+Precision, Recall, F1-Score
+
+Results depend on dataset, augmentation strategies, and training environment.
+
+---
+
+📦 Pretrained Models
+
+Each module includes trained models (when available):
+```
+/models
+  ├─ blood_cancer_detection_model.h5
+  ├─ breast_tabular_model.joblib
+  ├─ cervical_cancer_model.pkl
+  ...
+```
+
+---
+
+🤝 Contribution
+
+Contributions are welcome! You can help by:
+
+✔ Adding new cancer modules
+✔ Improving model performance
+✔ Enhancing documentation & examples
+✔ Fixing bugs or improving UI
+
+How to contribute:
+
+Fork the repository
+
+Create a feature branch
+
+Commit your changes
+
+Open a Pull Request
+
+---
+
+📄 License
+
+This project is licensed under the MIT License — see the LICENSE file for details.
+
+📬 Contact
+
+Maintained by ANUBprad
+Have questions? Open an issue or reach out on GitHub.
