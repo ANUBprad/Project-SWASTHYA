@@ -1,0 +1,23 @@
+# Test-only dependencies for the SWASTHYA model-contract test suite.
+#
+# The suite deliberately avoids TensorFlow, Streamlit and OpenCV-heavy model
+# loading.  Keras artifacts are inspected through their embedded HDF5
+# `model_config` (h5py), scikit-learn artifacts through joblib, and the Streamlit
+# applications through the `ast` module -- the application modules are never
+# executed, so importing Streamlit is not required.
+#
+#   pip install -r requirements-dev.txt
+#   python -m pytest
+
+pytest>=8.0
+
+# Lightweight artifact inspection
+h5py>=3.8
+joblib>=1.3
+scikit-learn>=1.3
+numpy>=1.24
+pandas>=2.0
+
+# Image-decode guards (Pillow / OpenCV) used by the preprocessing contract tests
+pillow>=10.0
+opencv-python-headless>=4.8
